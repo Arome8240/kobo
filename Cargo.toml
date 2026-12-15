@@ -1,0 +1,25 @@
+[package]
+name = "kobo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+# cdylib: the Android app loads it; staticlib: linked into the iOS app;
+# rlib: for `cargo test`.
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+nilk = { path = "../kiln/crates/nilk" }
+# Copy (Profile) and Share receipt (Transfer sent).
+nilk-clipboard = { path = "../kiln/plugins/clipboard" }
+nilk-share = { path = "../kiln/plugins/share" }
+
+[dev-dependencies]
+nilk-test = { path = "../kiln/crates/nilk-test" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+nilk-android = { path = "../kiln/crates/nilk-android" }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+nilk-ios = { path = "../kiln/crates/nilk-ios" }
