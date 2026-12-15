@@ -17,10 +17,11 @@ app fonts and `TextField` styling (`fonts-and-field-style`).
 | | |
 |---|---|
 | `src/theme.rs` | The handoff's tokens: colors, type, radii |
-| `src/ui.rs` | Shared pieces: icons, buttons, the switch, the tab bar |
 | `src/money.rs` | The number pad's rules and the amount's formatting |
 | `src/data.rs` | Sample data, and Activity's filter and day grouping |
-| `src/screens/` | One file per screen |
+| `src/app/` | The pages, one file per route (file-based routing): `index.rs` is `/` (Home, Cards, Profile and the tab bar), `send.rs`, `sent/[amount].rs`, `activity.rs`; `_layout.rs` holds the app's state |
+| `src/tabs/` | The tab bar's three screens, shown by `/` |
+| `src/components/` | Shared components (icons, buttons, the switch, the tab bar) at the top; each screen's own in a folder named after it |
 | `tests/app.rs` | Navigation and the interactive bits, on the mock backend |
 
 ## Assets
